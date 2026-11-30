@@ -1,0 +1,32 @@
+{
+  "name": "playwright-test-healer",
+  "version": "0.1.0",
+  "description": "Review-first Playwright locator maintenance assistant",
+  "type": "commonjs",
+  "main": "dist/reporter.js",
+  "exports": {
+    ".": "./dist/reporter.js",
+    "./matcher": "./dist/matcher.js",
+    "./fixture": "./dist/fixture.js"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "npm run build && node --test test/*.test.cjs",
+    "demo": "playwright test -c demo/playwright.config.ts"
+  },
+  "peerDependencies": {
+    "@playwright/test": ">=1.45.0 <2"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.51.0",
+    "typescript": "^5.7.0"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "MIT"
+}
